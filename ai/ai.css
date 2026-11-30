@@ -1,0 +1,267 @@
+@font-face {
+  font-family: "Cafe24 Oneprettynight";
+  src: url("cafe24-oneprettynight.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "SF Hambak Snow";
+  src: url("sf-hambak-snow.woff") format("woff");
+  font-weight: 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Monoplex KR Nerd";
+  src: url("monoplex-kr-nerd-light-italic.woff2") format("woff2");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+.ai-dialog {
+  --ai-ink: #652f19;
+  --ai-line: #efbc8d;
+  --ai-fill: #fce7cb;
+  --ai-accent: #a95227;
+  width: min(62rem, calc(100vw - 2rem));
+  color: #542b20;
+  background: #fff3e2;
+}
+
+.ai-content {
+  display: grid;
+  gap: clamp(1.4rem, 3vw, 2.5rem);
+  padding: clamp(1rem, 3.7vw, 2.5rem);
+}
+
+.ai-content :is(h2, h3, p, figure, blockquote, ul) { margin: 0; }
+.ai-content img { display: block; width: 100%; height: auto; }
+
+.ai-header, .ai-poster {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(1rem, 4vw, 2.75rem);
+}
+
+.ai-header h2 {
+  color: var(--ai-ink);
+  font: 400 clamp(2.4rem, 7.5vw, 5rem) / 1.03 "Caprasimo", "YES Gothic", sans-serif;
+}
+
+.ai-header h2::after {
+  display: block;
+  width: 95%;
+  height: 0.18rem;
+  margin-top: 0.7rem;
+  border-radius: 999px;
+  background: #ed985c;
+  content: "";
+}
+
+.ai-header .ai-mascots {
+  width: min(100%, 17rem);
+  justify-self: center;
+}
+
+.ai-image-frame {
+  padding: clamp(0.3rem, 1vw, 0.55rem);
+  border: 1px solid var(--ai-line);
+  border-radius: clamp(0.9rem, 2.6vw, 1.65rem);
+  background: #ffead2;
+}
+
+.ai-image-frame img { border-radius: clamp(0.65rem, 1.9vw, 1.15rem); }
+.ai-poster-art { position: relative; }
+
+.ai-content .ai-section-label {
+  display: inline-block;
+  padding: 0.32rem 1.1rem;
+  border-radius: 999px;
+  color: #fff8ed;
+  background: var(--ai-accent);
+  font: 400 clamp(1rem, 2vw, 1.35rem) / 1.2 "Caprasimo", "YES Gothic", sans-serif;
+}
+
+.ai-poster-art .ai-section-label { position: absolute; top: -0.65rem; left: 0.85rem; }
+
+.ai-poster-content { display: grid; gap: clamp(0.85rem, 2vw, 1.35rem); }
+
+.ai-poster-content h3 {
+  font-family: "SF Hambak Snow", "YES Gothic", sans-serif;
+  font-weight: 800;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--ai-line);
+  color: var(--ai-ink);
+  font-size: clamp(1.8rem, 5.35vw, 3.75rem);
+  line-height: 1.17;
+  word-break: keep-all;
+}
+
+.ai-poster-content p {
+  padding-left: 0.8rem;
+  border-left: 2px solid var(--ai-line);
+  font-size: clamp(1rem, 2.15vw, 1.25rem);
+  word-break: keep-all;
+}
+
+.ai-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.ai-tags li {
+  padding: 0.28rem 0.65rem;
+  border: 1px solid var(--ai-line);
+  border-radius: 999px;
+  background: #fff6e9;
+  font-size: 0.875rem;
+}
+
+.ai-poster-button {
+  min-height: 2.75rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--ai-line);
+  border-radius: 999px;
+  color: var(--ai-ink);
+  background: #ffd7ad;
+  font: 700 1rem / 1.3 "YES Gothic", sans-serif;
+  cursor: pointer;
+}
+
+.ai-synopsis {
+  position: relative;
+  padding: 1.9rem clamp(1rem, 3vw, 1.7rem);
+  border: 1px solid var(--ai-line);
+  border-radius: 1.35rem;
+  background: var(--ai-fill);
+  color: var(--ai-ink);
+  font: italic 300 clamp(1rem, 2vw, 1.125rem) / 1.75 "Monoplex KR Nerd", "YES Gothic", sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.ai-synopsis::before,
+.ai-synopsis::after {
+  position: absolute;
+  color: var(--ai-accent);
+  font: 400 2.65rem / 1 "Caprasimo", Georgia, serif;
+  pointer-events: none;
+}
+
+.ai-synopsis::before {
+  top: 0.25rem;
+  left: 0.75rem;
+  content: "“" / "";
+}
+
+.ai-synopsis::after {
+  right: 0.75rem;
+  bottom: -0.7rem;
+  content: "”" / "";
+}
+
+.ai-movie { display: grid; gap: 0.65rem; }
+.ai-movie .ai-section-label { justify-self: start; }
+.ai-movie figcaption { margin-top: 0.5rem; }
+.ai-still-label {
+  display: inline-block;
+  margin-right: 0.3rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--ai-fill);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.ai-footer {
+  padding: clamp(1rem, 3vw, 1.65rem);
+  border-block: 1px solid var(--ai-line);
+  border-radius: 1.4rem;
+  background: var(--ai-fill);
+  color: var(--ai-ink);
+  text-align: center;
+}
+
+.ai-footer blockquote {
+  font-family: "Cafe24 Oneprettynight", "YES Gothic", sans-serif;
+  font-size: clamp(1.1rem, 2.6vw, 1.55rem);
+  font-weight: 400;
+}
+.ai-footer p { margin-top: 0.45rem; font-size: 0.875rem; }
+
+.project-dialog:has(.ai-poster-image) {
+  width: min(calc(100vw - 2rem), calc(66.666dvh - 1.34rem), 34rem);
+}
+
+.project-images .ai-poster-image { aspect-ratio: 2 / 3; }
+
+@media (max-width: 42rem) {
+  .ai-poster { grid-template-columns: 1fr; }
+  .ai-poster-art { width: min(100%, 24rem); justify-self: center; box-sizing: border-box; }
+}
+
+.ai-movie-trigger {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  cursor: pointer;
+}
+
+.ai-play-mark {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  display: grid;
+  place-items: center;
+  width: clamp(3.25rem, 9vw, 5rem);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--ai-line);
+  border-radius: 50%;
+  color: var(--ai-ink);
+  background: #fff6e9;
+}
+
+.ai-play-mark::before {
+  width: 0;
+  height: 0;
+  margin-left: 0.2rem;
+  border-block: 0.63rem solid transparent;
+  border-left: 1rem solid currentColor;
+  content: "";
+}
+
+.ai-movie-trigger:is(:hover, :focus-visible) .ai-play-mark { background: #ffd7ad; }
+
+.movie-dialog {
+  width: min(68rem, calc(100vw - 2rem), calc((100vh - 2rem) * 16 / 9));
+  width: min(68rem, calc(100vw - 2rem), calc((100dvh - 2rem) * 16 / 9));
+  overflow: hidden;
+  border: 0;
+  border-radius: clamp(0.85rem, 3vw, 1.5rem);
+  background: #000;
+}
+
+.movie-dialog[open] { animation: project-popup-in 350ms ease-out both; }
+.movie-dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
+
+html:has(.movie-dialog[open]),
+body:has(.movie-dialog[open]) .ai-dialog { overflow: hidden; }
+
+.movie-screen { position: relative; aspect-ratio: 16 / 9; }
+.movie-screen iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .movie-dialog[open] { animation: none; }
+}

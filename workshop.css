@@ -1,0 +1,81 @@
+@font-face {
+  font-family: "Caprasimo";
+  src: url("modeling/caprasimo-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "YES Gothic";
+  src: url("about/yes-gothic-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "YES Gothic";
+  src: url("about/yes-gothic-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+.floor-trigger {
+  font-family: "YES Gothic", system-ui, sans-serif;
+}
+
+.workshop-dialog {
+  box-sizing: border-box;
+  width: min(60rem, calc(100vw - 2rem));
+  max-width: none;
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 1px solid #efbf8c;
+  border-radius: 1.5rem;
+  background: #fcf2df;
+  color: #482729;
+  font: 400 1rem / 1.55 "YES Gothic", system-ui, sans-serif;
+  overscroll-behavior: contain;
+}
+
+.workshop-dialog[open] { animation: slide-up 360ms ease-out; }
+.workshop-dialog::backdrop { background: rgb(73 53 45 / 32%); }
+body:has(.workshop-dialog[open]) { overflow: hidden; }
+
+@keyframes slide-up {
+  from { transform: translateY(100dvh); }
+  to { transform: translateY(0); }
+}
+
+.workshop-controls {
+  position: sticky;
+  z-index: 1;
+  top: 0.75rem;
+  display: flex;
+  justify-content: flex-end;
+  height: 0;
+  margin: 0 0.75rem 0 0;
+}
+
+.workshop-close {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid #efbf8c;
+  border-radius: 50%;
+  background: #fcf2df;
+  color: inherit;
+  font: 400 1.5rem / 1 "YES Gothic", sans-serif;
+  cursor: pointer;
+}
+
+.workshop-dialog :focus-visible {
+  outline: 2px solid #805040;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workshop-dialog[open] { animation: none; }
+}

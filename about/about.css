@@ -1,0 +1,136 @@
+.about-dialog {
+  --about-line: #efbf8c;
+  --about-fill: #fae7cb;
+}
+
+.about-content {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(0.875rem, 3.4vw, 2rem);
+}
+
+.about-content :is(h2, h3, h4, p, blockquote, ul) { margin: 0; }
+
+.about-content :is(h2, h3, h4)[lang="en"] {
+  font-family: "Caprasimo", "YES Gothic", system-ui, sans-serif;
+  font-weight: 400;
+}
+.about-content img { display: block; width: 100%; height: auto; }
+
+.about-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: clamp(1rem, 4vw, 3rem);
+  padding: 1rem clamp(0rem, 3vw, 2rem);
+}
+
+.about-intro img { max-width: 18rem; justify-self: center; }
+.about-intro h2 { font-size: clamp(3rem, 8vw, 5.5rem); line-height: 1; }
+.about-intro .about-welcome {
+  margin: 0.65rem 0;
+  font-size: clamp(1.125rem, 2.7vw, 1.6rem);
+  font-weight: 700;
+}
+
+.about-card {
+  padding: clamp(1rem, 2.6vw, 1.5rem);
+  border: 1px solid var(--about-line);
+  border-radius: 1.5rem;
+}
+
+.about-profile, .about-interests, .about-skills, .about-philosophy, .about-contact {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.about-profile img { border-radius: 0.75rem; }
+
+.about-section-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.875rem;
+}
+
+.about-section-heading > span {
+  flex: 0 0 auto;
+  padding: 0.18rem 0.72rem;
+  border-radius: 999px;
+  background: #ffa050;
+  color: #482729;
+  font-weight: 700;
+}
+
+.about-section-heading h3 { font-size: clamp(1.25rem, 3.2vw, 1.8rem); line-height: 1.2; }
+.about-section-heading p { margin-top: 0.2rem; }
+
+.about-note { padding: 0.875rem 1rem; border-radius: 0.75rem; background: var(--about-fill); }
+.about-note :is(h4, blockquote) { margin-bottom: 0.35rem; font-size: 1.2rem; font-weight: 700; }
+.about-tags, .about-tools { padding: 0; list-style: none; }
+
+.about-interests, .about-skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.about-interests-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(3.5rem, 24%);
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.about-landscape, .about-sketchbooks { overflow: hidden; }
+.about-landscape { aspect-ratio: 2 / 3; }
+.about-landscape img {
+  width: 175%;
+  max-width: none;
+  margin-left: -37.5%;
+  margin-top: -12.5%;
+}
+
+.about-sketchbooks { aspect-ratio: 8 / 5; }
+.about-sketchbooks img { margin-top: -18.75%; }
+
+.about-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.about-tags li, .about-tools li {
+  border: 1px solid var(--about-line);
+  background: #fff7e9;
+  font-weight: 700;
+}
+
+.about-tags li { padding: 0.23rem 0.68rem; border-radius: 999px; }
+.about-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+.about-tools li {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.35rem;
+  min-height: 5.25rem;
+  padding: 0.5rem 0.35rem;
+  border-radius: 0.75rem;
+  text-align: center;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.about-tools img { width: 2.75rem; height: 2.75rem; object-fit: contain; }
+
+.about-contact-row {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.about-contact-row .about-books { max-width: 14rem; justify-self: center; }
+.about-contact img { max-width: 10rem; justify-self: center; }
+.about-contact a { display: block; color: inherit; font-weight: 700; overflow-wrap: anywhere; }
+
+@media (max-width: 42rem) {
+  .about-intro { grid-template-columns: 1fr; text-align: center; }
+  .about-intro img { max-width: 10rem; }
+  .about-profile, .about-interests, .about-skills, .about-philosophy, .about-contact { grid-template-columns: 1fr; }
+  .about-contact-row { grid-template-columns: 1fr; }
+  .about-contact-row .about-books { max-width: 9rem; }
+  .about-sketchbooks { width: min(100%, 21rem); justify-self: center; }
+}

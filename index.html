@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pip's Workshop</title>
+  <style>
+    @font-face {
+      font-family: "JI Chunky Caps";
+      src: url("ji-chunky-caps.ttf") format("truetype");
+      font-display: swap;
+    }
+    html {
+      min-height: 100%;
+      background: #FFF1DF linear-gradient(180deg, #FFF8ED 0%, #FFF1DF 54%, #FDEDDC 100%);
+    }
+    body {
+      margin: 0;
+      padding-bottom: clamp(1.25rem, 3.5vw, 3.5rem);
+    }
+    .workshop-heading {
+      padding: clamp(1.5rem, 4vw, 3.25rem) 1rem clamp(1.4rem, 3.5vw, 2.85rem);
+      text-align: center;
+    }
+    .workshop-heading h1 {
+      position: relative;
+      display: inline-block;
+      margin: 0;
+      padding-inline: clamp(1.2rem, 3.9vw, 3rem);
+      color: #49352D;
+      font: 400 clamp(2rem, 6vw, 5rem) / 1.15 "JI Chunky Caps", sans-serif;
+    }
+    .workshop-heading h1::before,
+    .workshop-heading h1::after {
+      position: absolute;
+      width: clamp(0.5rem, 1.5vw, 1.15rem);
+      aspect-ratio: 1;
+      background: #DCA375;
+      pointer-events: none;
+      opacity: 0.65;
+      content: "";
+    }
+    .workshop-heading h1::before {
+      top: 0.18em;
+      left: 0.1rem;
+      clip-path: polygon(50% 0%, 64% 34%, 100% 39%, 73% 63%, 80% 100%, 50% 81%, 20% 100%, 27% 63%, 0% 39%, 36% 34%);
+    }
+    .workshop-heading h1::after {
+      right: 0.1rem;
+      bottom: 0.22em;
+      clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+    }
+    main { position: relative; isolation: isolate; aspect-ratio: 819 / 1024; }
+    .studio-background {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse, rgb(126 80 54 / 19%) 0%, rgb(126 80 54 / 9%) 44%, transparent 73%) left 26% bottom 1% / 83% 11% no-repeat,
+        radial-gradient(ellipse, rgb(247 210 180 / 42%) 0%, rgb(247 210 180 / 28%) 60%, transparent 74%) left 8% top 13% / 46% 38% no-repeat,
+        radial-gradient(ellipse, rgb(245 213 181 / 44%) 0%, rgb(245 213 181 / 28%) 60%, transparent 74%) right 5% bottom 19% / 40% 37% no-repeat;
+    }
+    .studio-background::before {
+      position: absolute;
+      top: 40%;
+      left: 13%;
+      width: clamp(1.5rem, 5vw, 4.2rem);
+      aspect-ratio: 2 / 1;
+      background:
+        radial-gradient(ellipse at 50% 100%, #E8B891 67%, transparent 70%) 50% 100% / 70% 100% no-repeat,
+        radial-gradient(ellipse at 50% 100%, #E8B891 67%, transparent 70%) 0% 100% / 51% 61% no-repeat,
+        radial-gradient(ellipse at 50% 100%, #E8B891 67%, transparent 70%) 100% 100% / 49% 63% no-repeat;
+      opacity: 0.34;
+      content: "";
+    }
+    .studio-background::after {
+      position: absolute;
+      right: 11%;
+      bottom: 13%;
+      width: clamp(1rem, 3.6vw, 2.75rem);
+      aspect-ratio: 1;
+      background:
+        linear-gradient(#D9AA83, #D9AA83) 48% 92% / 1px 79% no-repeat,
+        radial-gradient(ellipse at 0% 100%, #D9AA83 68%, transparent 71%) 82% 7% / 49% 40% no-repeat,
+        radial-gradient(ellipse at 100% 100%, #D9AA83 68%, transparent 71%) 8% 55% / 46% 37% no-repeat;
+      transform: rotate(31deg);
+      opacity: 0.46;
+      content: "";
+    }
+    .floor, .shadow {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .floor { transition: transform 260ms ease, filter 260ms ease; }
+    .shadow { transition: filter 260ms ease; }
+    .floor--top { transform-origin: 59% 2%; }
+    .floor--middle { transform-origin: 65% 46%; }
+    .floor--bottom { transform-origin: 39% 84%; }
+    main[data-active] .shadow,
+    main[data-active] .floor:not(.is-active) { filter: blur(4px); }
+    .floor.is-active { transform: scale(1.045); z-index: 1; }
+    .floor-trigger {
+      position: absolute;
+      z-index: 2;
+      transform: translate(-50%, -50%);
+      padding: 0.65em 1.3em;
+      border: 0;
+      border-radius: 999px;
+      background: #6CAED6;
+      color: #172d3a;
+      font: 700 clamp(0.875rem, 2vw, 1.25rem) / 1.2 system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .floor-trigger[data-floor="floor-top"] { top: 18%; left: 55%; }
+    .floor-trigger[data-floor="floor-middle"] { top: 50%; left: 65%; }
+    .floor-trigger[data-floor="floor-bottom"] { top: 81%; left: 36%; }
+    @media (hover: hover) {
+      .floor-trigger { opacity: 0; pointer-events: none; }
+      main:has(.floor--top.is-active) [data-floor="floor-top"],
+      main:has(.floor--middle.is-active) [data-floor="floor-middle"],
+      main:has(.floor--bottom.is-active) [data-floor="floor-bottom"],
+      .floor-trigger:focus-visible { opacity: 1; pointer-events: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .floor, .shadow { transition: none; }
+    }
+  </style>
+  <link rel="stylesheet" href="workshop.css">
+  <link rel="stylesheet" href="about/about.css">
+  <link rel="stylesheet" href="modeling/modeling.css">
+  <link rel="stylesheet" href="ai/ai.css">
+  <script src="floors.js" defer></script>
+</head>
+<body>
+  <header class="workshop-heading">
+    <h1 lang="en">Pip's Workshop</h1>
+  </header>
+  <main>
+    <div class="studio-background" aria-hidden="true"></div>
+    <img class="shadow" src="shadow.png" alt="">
+    <img id="floor-bottom" class="floor floor--bottom" src="3F.png" alt="3D 모델링 스튜디오">
+    <img id="floor-middle" class="floor floor--middle" src="2F.png" alt="AI 작업실">
+    <img id="floor-top" class="floor floor--top" src="1F.png" alt="잠든 친칠라가 있는 방">
+    <button class="floor-trigger" data-floor="floor-top" type="button" lang="en" aria-haspopup="dialog" aria-controls="about-dialog">About me</button>
+    <button class="floor-trigger" data-floor="floor-middle" type="button" lang="en" aria-haspopup="dialog" aria-controls="ai-dialog">AI Works</button>
+    <button class="floor-trigger" data-floor="floor-bottom" type="button" lang="en" aria-haspopup="dialog" aria-controls="modeling-dialog">3D Modeling</button>
+  </main>
+  <dialog id="about-dialog" class="workshop-dialog about-dialog" aria-label="About me" closedby="any">
+    <form class="workshop-controls" method="dialog">
+      <button class="workshop-close" aria-label="소개 닫기" autofocus>×</button>
+    </form>
+    <article class="about-content">
+      <header class="about-intro">
+        <img src="about/greeting.png" alt="손을 들어 인사하는 파란 친칠라">
+        <div>
+          <h2 lang="en">Hello!</h2>
+          <p class="about-welcome" lang="en">welcome to my little room!</p>
+          <p>3D와 AI로 작은 세계를 만드는<br>크리에이터의 작업실입니다.</p>
+        </div>
+      </header>
+
+      <section class="about-card about-profile">
+        <div>
+          <header class="about-section-heading">
+            <span aria-hidden="true">01</span>
+            <div><h3 lang="en">Profile</h3><p>작가 소개</p></div>
+          </header>
+          <div class="about-note">
+            <h4 lang="en">3D Content Creator</h4>
+            <p>3D 모델링과 이미지·영상 제작을 중심으로 다양한 시각 콘텐츠를 탐구하고 있습니다. 새로운 도구를 배우고, 아이디어를 하나의 장면으로 완성하는 과정을 좋아합니다.</p>
+          </div>
+        </div>
+        <img src="about/studio.png" alt="따뜻한 창작 스튜디오에서 그림을 그리는 파란 친칠라">
+      </section>
+
+      <section class="about-card about-interests">
+        <div>
+          <header class="about-section-heading">
+            <span aria-hidden="true">02</span>
+            <div><h3 lang="en">Interests</h3><p>취향과 관심사</p></div>
+          </header>
+          <div class="about-note">
+            <p>주로 게임과 만화에서 영감을 얻습니다. 다른 창작자들의 작품을 감상할 때도 배울 점을 놓치지 않습니다.</p>
+          </div>
+        </div>
+        <div class="about-interests-details">
+          <ul class="about-tags">
+            <li>게임</li>
+            <li>캐릭터 디자인</li>
+            <li>음악</li>
+            <li>영화/애니메이션</li>
+            <li>소품/프랍/굿즈</li>
+            <li>기타 등등…</li>
+          </ul>
+          <div class="about-landscape">
+            <img src="about/framed-landscape.png" alt="">
+          </div>
+        </div>
+      </section>
+
+      <section class="about-card about-skills">
+        <div>
+          <header class="about-section-heading">
+            <span aria-hidden="true">03</span>
+            <div><h3 lang="en">Skills &amp; Tools</h3><p>작업 툴 소개</p></div>
+          </header>
+          <div class="about-note">
+            <p>3D 툴과 게임 엔진으로 배경, 환경을 조각합니다. 컴포지팅과 룩뎁, AI를 활용한 에셋 제작도 겸하고 있습니다.</p>
+          </div>
+        </div>
+        <ul class="about-tools" lang="en">
+          <li><img src="about/tools/maya.svg" alt=""><span>Maya</span></li>
+          <li><img src="about/tools/blender.svg" alt=""><span>Blender</span></li>
+          <li><img src="about/tools/substance.svg" alt=""><span>Substance Painter</span></li>
+          <li><img src="about/tools/unreal.svg" alt=""><span>Unreal Engine</span></li>
+          <li><img src="about/tools/aftereffects.svg" alt=""><span>After Effects</span></li>
+          <li><img src="about/tools/ai.svg" alt=""><span>AI</span></li>
+        </ul>
+      </section>
+
+      <section class="about-card about-philosophy">
+        <div>
+          <header class="about-section-heading">
+            <span aria-hidden="true">04</span>
+            <div><h3 lang="en">Creative Philosophy</h3><p>작업 방향과 가치관</p></div>
+          </header>
+          <div class="about-note">
+            <blockquote>“작은 디테일에 스토리텔링이 깃든다.”</blockquote>
+            <p>놓치기 쉬운 작은 부분까지 생각하는 것이 큰 그림을 위한 가장 위대한 시작점이라고 생각합니다. 늘 관찰하고, 기록하며, 생각하는 버릇이 곧 진정한 창작자의 자세가 아닐까요?</p>
+          </div>
+        </div>
+        <div class="about-sketchbooks">
+          <img src="about/sketchbooks.png" alt="">
+        </div>
+      </section>
+
+      <div class="about-contact-row">
+        <section class="about-card about-contact">
+          <div>
+            <header class="about-section-heading">
+              <span aria-hidden="true">05</span>
+              <div><h3 lang="en">Contact</h3><p>연락처</p></div>
+            </header>
+            <div class="about-note">
+              <span lang="en">email</span>
+              <a href="mailto:koea1120@gmail.com">koea1120@gmail.com</a>
+            </div>
+          </div>
+          <img src="about/contact.png" alt="편지를 들고 있는 파란 친칠라">
+        </section>
+        <img class="about-books" src="about/books-and-plant.png" alt="">
+      </div>
+    </article>
+  </dialog>
+  <dialog id="modeling-dialog" class="workshop-dialog modeling-dialog" aria-labelledby="modeling-heading" closedby="any">
+    <form class="workshop-controls" method="dialog">
+      <button class="workshop-close" aria-label="3D 모델링 닫기" autofocus>×</button>
+    </form>
+    <article class="modeling-content" lang="en">
+      <header class="modeling-header">
+        <div class="modeling-header-art">
+          <img src="modeling/header-art.png" alt="" width="1024" height="1535" loading="lazy">
+        </div>
+        <div class="modeling-heading">
+          <p class="modeling-kicker">Workshop</p>
+          <h2 id="modeling-heading">3D Modeling</h2>
+          <p>Environment &amp; Product Modeling</p>
+        </div>
+      </header>
+      <div class="modeling-divider" aria-hidden="true"><span>✦</span></div>
+      <div class="modeling-projects">
+        <section class="modeling-card" aria-labelledby="ramen-title">
+          <img class="modeling-cover" src="modeling/pupupu_ramen.png" alt="A softly lit ramen stall with Pupupu characters" width="3840" height="2160" loading="lazy">
+          <div class="modeling-card-content">
+            <div class="modeling-card-header">
+              <h3 id="ramen-title">Pupupu Ramen</h3>
+              <ul class="modeling-tags"><li>Environment</li></ul>
+            </div>
+            <p>A stylized ramen stall inspired by the Pupupu (Kirby) world.</p>
+            <button class="project-trigger modeling-details-link" type="button" aria-haspopup="dialog" aria-controls="project-dialog">Project Details<span class="visually-hidden"> for Pupupu Ramen</span></button>
+          </div>
+        </section>
+        <section class="modeling-card" aria-labelledby="burger-title">
+          <img class="modeling-cover" src="modeling/burgerpupupu.jpg" alt="An isometric render of a red and yellow burger diner" width="1920" height="1080" loading="lazy">
+          <div class="modeling-card-content">
+            <div class="modeling-card-header">
+              <h3 id="burger-title">Burger pupupu</h3>
+              <ul class="modeling-tags"><li>Isometric</li></ul>
+            </div>
+            <p>A cozy burger diner in the Pupupu style.</p>
+            <button class="project-trigger modeling-details-link" type="button" aria-haspopup="dialog" aria-controls="project-dialog">Project Details<span class="visually-hidden"> for Burger pupupu</span></button>
+          </div>
+        </section>
+      </div>
+      <div class="modeling-projects modeling-products">
+        <section class="modeling-card" aria-labelledby="switch-title">
+          <img class="modeling-cover" src="modeling/switch_01.jpg" alt="Nintendo Switch render with the screen and both controllers" width="960" height="540" loading="lazy">
+          <div class="modeling-card-content">
+            <div class="modeling-card-header">
+              <h3 id="switch-title">Nintendo Switch</h3>
+              <ul class="modeling-tags"><li>Product Modeling</li><li>Hard Surface</li><li>Wireframe</li></ul>
+            </div>
+            <p>A product modeling study of the Nintendo Switch, with detailed views and wireframe.</p>
+            <div class="modeling-gallery">
+              <img src="modeling/switch_02.jpg" alt="Side view of the console and controllers" width="960" height="540" loading="lazy">
+              <img src="modeling/switch_04.jpg" alt="Close-up of the blue controller" width="960" height="540" loading="lazy">
+              <img src="modeling/switch_wire.jpg" alt="Wireframe of the console and controllers" width="960" height="540" loading="lazy">
+            </div>
+            <button class="project-trigger modeling-details-summary" type="button" aria-haspopup="dialog" aria-controls="project-dialog">Project Details<span class="visually-hidden"> for Nintendo Switch</span></button>
+            <template>
+              <img src="modeling/switch_03.jpg" alt="Rear view of the console and kickstand" width="960" height="540" loading="lazy">
+              <img src="modeling/switch_05.jpg" alt="Three-quarter view of the console on a wooden desk" width="960" height="540" loading="lazy">
+            </template>
+          </div>
+        </section>
+        <section class="modeling-card modeling-suitcase" aria-labelledby="suitcase-title">
+          <img class="modeling-cover" src="modeling/suitcase_front.jpg" alt="A white hard-shell suitcase by a window" width="1920" height="1080" loading="lazy">
+          <div class="modeling-card-content">
+            <div class="modeling-card-header">
+              <h3 id="suitcase-title">Suitcase</h3>
+              <ul class="modeling-tags"><li>Product Modeling</li><li>Hard Surface</li></ul>
+            </div>
+            <p>A hard-surface suitcase model with refined form and details.</p>
+            <button class="project-trigger modeling-details-summary" type="button" aria-haspopup="dialog" aria-controls="project-dialog">Project Details<span class="visually-hidden"> for Suitcase</span></button>
+            <template>
+              <img src="modeling/suitcase_back.jpg" alt="Rear view of the suitcase" width="1920" height="1080" loading="lazy">
+              <img src="modeling/suitcase_grip.jpg" alt="Close-up of the suitcase handles" width="1920" height="1080" loading="lazy">
+              <img src="modeling/suitcase_wheel.jpg" alt="Close-up of the suitcase wheels" width="1920" height="1080" loading="lazy">
+            </template>
+          </div>
+        </section>
+      </div>
+      <div class="modeling-divider" aria-hidden="true"><span>✦</span></div>
+    </article>
+  </dialog>
+  <dialog id="ai-dialog" class="workshop-dialog ai-dialog" aria-labelledby="ai-heading" closedby="any">
+    <form class="workshop-controls" method="dialog">
+      <button class="workshop-close" aria-label="AI Works 닫기" autofocus>×</button>
+    </form>
+    <article class="ai-content">
+      <header class="ai-header">
+        <h2 id="ai-heading" lang="en">AI Works</h2>
+        <img class="ai-mascots" src="ai/mascots.png" alt="서로 이야기를 나누는 파란 친칠라와 로봇" width="1254" height="1254" loading="lazy">
+      </header>
+
+      <section class="ai-poster" aria-labelledby="ai-poster-title">
+        <figure class="ai-image-frame ai-poster-art">
+          <img id="ai-poster-image" class="ai-poster-image" src="ai/poster.png" alt="석양이 비치는 겨울 교실에서 그림을 그리는 학생의 포스터" width="1024" height="1536" loading="lazy">
+          <figcaption class="ai-section-label" lang="en">Poster</figcaption>
+        </figure>
+        <div class="ai-poster-content">
+          <h3 id="ai-poster-title">다시,<br>색을 만나다</h3>
+          <p>겨울 교실의 고요함과 무지갯빛 물감이 만나는 순간.</p>
+          <ul class="ai-tags" lang="en">
+            <li>AI Image</li>
+            <li>Winter Sunset</li>
+            <li>Poster</li>
+          </ul>
+          <button class="ai-poster-button" type="button" lang="en" aria-haspopup="dialog" aria-controls="project-dialog">Poster Details</button>
+          <blockquote class="ai-synopsis">그림에 대한 자신감을 잃은 소녀가 어느 겨울날, 방과 후의 텅 빈 교실에서 무지갯빛 물감을 발견하고 잊고 있던 그림의 즐거움을 다시 찾아가는 이야기.</blockquote>
+        </div>
+      </section>
+
+      <section class="ai-movie" aria-labelledby="ai-movie-title">
+        <h3 id="ai-movie-title" class="ai-section-label" lang="en">Movie</h3>
+        <figure>
+          <button class="ai-image-frame ai-movie-trigger" type="button" aria-label="다시, 색을 만나다 영상 재생" aria-haspopup="dialog" aria-controls="movie-dialog" data-youtube-id="74Mo72DXUaA">
+            <img src="ai/movie-still.png" alt="석양 아래 물감이 번지는 종이와 붓을 쥔 손" width="2224" height="1252" loading="lazy">
+            <span class="ai-play-mark" aria-hidden="true"></span>
+          </button>
+          <figcaption><span class="ai-still-label">영상 스틸</span> 그림 속에 멈춰 있던 순간이 움직이기 시작합니다.</figcaption>
+        </figure>
+        <ul class="ai-tags" lang="en">
+          <li>AI Video</li>
+          <li>Watercolor</li>
+          <li>Short Film</li>
+        </ul>
+      </section>
+
+      <footer class="ai-footer">
+        <blockquote>다시 붓을 잡는 작은 용기,<br>그 순간부터 색이 돌아온다.</blockquote>
+        <p lang="en">Story · Color · New Beginning</p>
+      </footer>
+    </article>
+  </dialog>
+  <dialog id="project-dialog" class="workshop-dialog project-dialog" aria-label="Project Details" closedby="any">
+    <form class="workshop-controls" method="dialog">
+      <button class="workshop-close" aria-label="작품 이미지 닫기" autofocus>×</button>
+    </form>
+    <div class="project-images"></div>
+  </dialog>
+  <dialog id="movie-dialog" class="workshop-dialog movie-dialog" aria-label="다시, 색을 만나다 영상" closedby="any">
+    <form class="workshop-controls" method="dialog">
+      <button class="workshop-close" aria-label="영상 닫기" autofocus>×</button>
+    </form>
+    <div class="movie-screen"></div>
+  </dialog>
+</body>
+</html>
